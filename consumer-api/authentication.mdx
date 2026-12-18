@@ -5,7 +5,7 @@ icon: "key"
 ---
 
 <Note>
-Every request requires an **active Min Strøm Plus subscription** and a **valid API key**.
+Every request requires a **valid API key** and either an **active Min Strøm Plus subscription** or **active legacy Gigawatt access**. Lifetime Gigawatt access qualifies.
 </Note>
 
 ## Send the key
@@ -31,7 +31,9 @@ curl --fail-with-body --silent --show-error \
 - Replace a lost or exposed key in iOS, then update your integrations. The old key stops working.
 - Revoke a key in iOS when you no longer need it.
 
-API access requires active Plus. If your subscription ends, the key is retained and can work again when Plus is restored, provided it is still valid.
+You need Plus or Gigawatt to create or replace a key. You can always check its status or revoke it in iOS.
+
+If neither is active, your key stops working. When either becomes active again, you can reuse the same key unless it has expired or been revoked.
 
 ## Keep it secret
 

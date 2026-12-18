@@ -3,8 +3,8 @@
   "info": {
     "title": "Min Strøm Consumer API",
     "version": "1.0.0",
-    "summary": "Read-only access to your own energy data with Min Strøm Plus.",
-    "description": "Read your energy data with an API key created in the iOS app. An active Min Strøm Plus subscription is required. See the guides for time ranges, data interpretation, and request limits.",
+    "summary": "Read-only access to your own energy data with Min Strøm Plus or legacy Gigawatt.",
+    "description": "Read your energy data with an API key created in the iOS app. You need an active Min Strøm Plus subscription or active legacy Gigawatt access, including lifetime access. See the guides for time ranges, data interpretation, and request limits.",
     "contact": {
       "name": "Min Strøm",
       "email": "engberg@minstroem.app"
@@ -917,7 +917,7 @@
       "ConsumerBearer": {
         "type": "http",
         "scheme": "bearer",
-        "description": "API key created in the iOS app. Requires an active Min Strøm Plus subscription."
+        "description": "Use a valid API key from the iOS app with an active Min Strøm Plus subscription or active legacy Gigawatt access, including lifetime access."
       }
     },
     "schemas": {
@@ -1683,7 +1683,7 @@
         }
       },
       "Forbidden": {
-        "description": "An active Plus subscription is required (plus_required), or access is denied (forbidden).",
+        "description": "Neither Min Strøm Plus nor legacy Gigawatt is active (plus_required), or access is denied (forbidden).",
         "headers": {
           "X-Request-ID": {
             "$ref": "#/components/headers/RequestId"
@@ -1932,7 +1932,7 @@
         }
       },
       "ServiceUnavailable": {
-        "description": "Subscription verification or request limiting is temporarily unavailable. Retry later.",
+        "description": "Access verification or request limiting is temporarily unavailable. Retry later.",
         "headers": {
           "X-Request-ID": {
             "$ref": "#/components/headers/RequestId"

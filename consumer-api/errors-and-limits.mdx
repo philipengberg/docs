@@ -16,7 +16,7 @@ Errors include a readable explanation and a code:
 }
 ```
 
-Use the HTTP status and `errorCode` to handle errors in your integration. `reason` explains the problem in plain language.
+Use the HTTP status and `errorCode` to handle errors in your integration. For compatibility, the error messages still mention Plus even though legacy Gigawatt access also qualifies.
 
 | Status | Code | Action |
 | --- | --- | --- |
@@ -25,14 +25,14 @@ Use the HTTP status and `errorCode` to handle errors in your integration. `reaso
 | 400 | `range_too_large` | Split the range using aligned boundaries; limits apply after expansion. |
 | 401 | `invalid_token` | Check your bearer header and key; replace a lost key in iOS. |
 | 401 | `credential_expired` | Replace the expired key in iOS. |
-| 403 | `plus_required` | Restore an active Plus subscription. |
+| 403 | `plus_required` | Neither Plus nor legacy Gigawatt is active. Check your access in the app. |
 | 403 | `forbidden` | Access is denied. Check the resource you requested. |
 | 404 | `resource_not_found` | Re-list your addresses and use a returned ID. |
 | 422 | `feature_unavailable` | Check the address's capability flags. |
 | 429 | `rate_limited` | Wait at least `Retry-After` seconds. |
 | 500 | `internal_error` | Retry with backoff; contact support if persistent. |
 | 502 | `upstream_unavailable` | Data is temporarily unavailable; retry later. |
-| 503 | `entitlement_unavailable` | Plus verification is unavailable; retry later. |
+| 503 | `entitlement_unavailable` | The API cannot verify access right now. Retry later. |
 | 503 | `rate_limiter_unavailable` | Request limiting is unavailable; retry later. |
 
 ## Request and cache headers
@@ -47,7 +47,7 @@ The standard limits are **60 requests per minute** and **2,000 per day**, shared
 
 Limits reset at the start of each UTC minute and at midnight UTC. Replacing your key keeps the same allowance.
 
-Requests with a valid key and active Plus count toward both limits, including requests that return errors or `429`. Requests rejected for authentication or Plus access do not count. Wait before retrying to avoid using up your allowance.
+Requests that pass the key and access checks count toward both limits, even if they return an error such as `429`. Requests that fail either check do not count. Wait before retrying to avoid using up your allowance.
 
 ## Read the quota headers
 

@@ -80,7 +80,12 @@ test('Consumer documentation stays external-facing and links quick start to the 
   assert.doesNotMatch(quickstart, /purchase flow/i);
 
   const authentication = readFileSync('consumer-api/authentication.mdx', 'utf8');
-  assert.match(authentication, /<Note>[\s\S]*active Min Strøm Plus subscription[\s\S]*valid API key[\s\S]*<\/Note>/);
+  const note = authentication.match(/<Note>([\s\S]*?)<\/Note>/)[1];
+  assert.match(note, /valid API key/);
+  for (const text of [note, quickstart, spec.components.securitySchemes.ConsumerBearer.description]) {
+    assert.match(text, /active Min Strøm Plus subscription.* or .*active legacy Gigawatt access/);
+    assert.match(text, /lifetime/i);
+  }
 
   for (const [path, item] of Object.entries(spec.paths)) {
     const slug = path === root ? 'list-addresses' : path.split('/').at(-1);
@@ -117,6 +122,19 @@ test('curl examples are syntactically valid and use the documented path and quer
 });
 
 test('guide JSON examples parse and preserve sparse-data and error semantics', () => {
+  const { Forbidden, ServiceUnavailable } = spec.components.responses;
+  const denied = Forbidden.content['application/json'].example;
+  assert.deepEqual(denied, {
+    error: true,
+    reason: 'An active Min Strøm Plus subscription is required.',
+    errorCode: 'plus_required'
+  });
+  assert.deepEqual(ServiceUnavailable.content['application/json'].example, {
+    error: true,
+    reason: 'Min Strøm Plus subscription verification is unavailable.',
+    errorCode: 'entitlement_unavailable'
+  });
+
   let count = 0;
 
   for (const path of pages('consumer-api')) {
@@ -125,7 +143,7 @@ test('guide JSON examples parse and preserve sparse-data and error semantics', (
       count++;
 
       if (example.error === true) {
-        assert.deepEqual(Object.keys(example).sort(), ['error', 'errorCode', 'reason']);
+        assert.deepEqual(example, denied);
       } else {
         assert.deepEqual(Object.keys(example).sort(), schemas.UsageResponse.required.slice().sort());
 
