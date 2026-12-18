@@ -10,8 +10,8 @@ Check your `Authorization: Bearer …` header.
 
 - `invalid_token`: check that you copied the complete, current key.
 - `credential_expired`: replace the key in iOS.
-- `plus_required`: restore an active Plus subscription.
-- `entitlement_unavailable`: subscription verification is temporarily unavailable; try again later.
+- `plus_required` means neither Min Strøm Plus nor legacy Gigawatt is active. Check your [API access](/consumer-api/authentication) in the app.
+- `entitlement_unavailable` means the API cannot verify access right now. Try again later.
 
 If you have lost your key, replace it in iOS and update your integration.
 
